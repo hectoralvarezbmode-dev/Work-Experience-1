@@ -756,6 +756,11 @@ img {
   }
 }
 
+@media (max-width: 711px) {
+  .nav-links :not(:last-child){
+    display: none;
+  }
+}
 
 @media (max-width: 768px) {
   h1 {
