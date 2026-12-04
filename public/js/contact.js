@@ -17,6 +17,11 @@ form.addEventListener('submit', async (event) => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data),
     });
+
+    const body = await response.text();
+console.log('Status:', response.status);
+console.log('Response body:', body);
+
     const result = await response.json();
 
     if (!result.ok) {
