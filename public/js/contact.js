@@ -1,7 +1,6 @@
 const form = document.getElementById('contact-form');
 const statusEl = document.getElementById('form-status');
 let timer = false
-console.log(timer)
 
 setTimeout(() => {
       let timer = true
@@ -9,7 +8,6 @@ setTimeout(() => {
       console.log(timer)
 
     }, 3000);
-
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
 
@@ -32,9 +30,7 @@ form.addEventListener('submit', async (event) => {
       throw new Error(result.error || 'Something went wrong.');
     }
 
-    
     form.reset();
-    console.log(data.requested)
     if (data.requested || timer === false) {
       statusEl.textContent = "Thanks, we'll be in touch within one business day."
     } 
@@ -42,7 +38,6 @@ form.addEventListener('submit', async (event) => {
     statusEl.textContent = "Thanks, we'll be in touch within one business day.";
     statusEl.classList.add('form-status--success');
     }
-    
   } catch (error) {
     statusEl.textContent = error.message || 'Something went wrong. Please email hello@calicomedia.co instead.';
     statusEl.classList.add('form-status--error');
