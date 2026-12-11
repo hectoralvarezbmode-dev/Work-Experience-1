@@ -15,8 +15,7 @@ form.addEventListener("submit", async (event) => {
 
   const data = Object.fromEntries(new FormData(form));
   form.reset();
-  if (data.requested || timer === false) {
-    form.reset()
+  if (data.hours || timer === false) {
     statusEl.textContent = "Thanks, we'll be in touch within one business day.";
     statusEl.classList.add("form-status--success");
     button.disabled = false;
@@ -31,10 +30,7 @@ form.addEventListener("submit", async (event) => {
       const result = await response.json();
       if (!result.ok) {
         throw new Error(result.error || "Something went wrong.");
-      }
-      
-      form.reset();
-      
+      }     
       statusEl.textContent =
         "Thanks, we'll be in touch within one business day.";
       statusEl.classList.add("form-status--success");
