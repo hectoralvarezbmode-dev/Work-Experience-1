@@ -19,6 +19,7 @@ form.addEventListener("submit", async (event) => {
     form.reset()
     statusEl.textContent = "Thanks, we'll be in touch within one business day.";
     statusEl.classList.add("form-status--success");
+    button.disabled = false;
   } else {
     try {
       const response = await fetch("/contact", {
@@ -31,7 +32,7 @@ form.addEventListener("submit", async (event) => {
       if (!result.ok) {
         throw new Error(result.error || "Something went wrong.");
       }
-
+      
       form.reset();
       
       statusEl.textContent =
