@@ -4,8 +4,6 @@ let timer = false;
 
 setTimeout(() => {
   timer = true;
-  console.log("3 seconds");
-  console.log(timer);
 }, 3000);
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
