@@ -694,6 +694,13 @@ img {
   margin: 0;
 }
 
+.contact-form .hours {
+  position: absolute;
+  left:-10000px; 
+  width:1px; 
+  height:1px;
+}
+
 /* Footer */
 
 .site-footer {
